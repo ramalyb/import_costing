@@ -1,0 +1,195 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "supplier",
+  "supplier_name",
+  "supplier_quotation",
+  "currency",
+  "exchange_rate",
+  "incoterm",
+  "column_break_charges",
+  "freight",
+  "other_charges",
+  "markup_percent",
+  "markup_mode",
+  "result_section",
+  "vendor_total",
+  "offer_value",
+  "duty",
+  "legalization",
+  "column_break_result",
+  "local_charges",
+  "cost_before_markup",
+  "selling_total",
+  "landed_factor",
+  "selling_factor"
+ ],
+ "fields": [
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "supplier_name",
+   "fieldtype": "Data",
+   "label": "Supplier Name",
+   "fetch_from": "supplier.supplier_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "supplier_quotation",
+   "fieldtype": "Link",
+   "label": "Supplier Quotation",
+   "options": "Supplier Quotation"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Vendor Currency",
+   "options": "Currency",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "exchange_rate",
+   "fieldtype": "Float",
+   "label": "Exchange Rate",
+   "reqd": 1,
+   "precision": "6",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "1 vendor currency = ? quoting currency"
+  },
+  {
+   "fieldname": "incoterm",
+   "fieldtype": "Select",
+   "label": "Incoterm",
+   "options": "DDP\nDAP\nCIF\nCFR\nCPT\nFOB\nFCA\nEXW",
+   "default": "DDP",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "column_break_charges",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "freight",
+   "fieldtype": "Currency",
+   "label": "Freight Cost",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Based on shipment weight, incoterm and origin"
+  },
+  {
+   "fieldname": "other_charges",
+   "fieldtype": "Currency",
+   "label": "Other Charges (Admin/Bayan)",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "markup_percent",
+   "fieldtype": "Percent",
+   "label": "Mark-Up %",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "markup_mode",
+   "fieldtype": "Select",
+   "label": "Mark-Up Mode",
+   "options": "\nMultiply\nDivide"
+  },
+  {
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "Calculated"
+  },
+  {
+   "fieldname": "vendor_total",
+   "fieldtype": "Currency",
+   "label": "Vendor Total",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "offer_value",
+   "fieldtype": "Currency",
+   "label": "Vendor Offer (Quoting Currency)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "duty",
+   "fieldtype": "Currency",
+   "label": "Duty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "legalization",
+   "fieldtype": "Currency",
+   "label": "Legalization",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_result",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "local_charges",
+   "fieldtype": "Currency",
+   "label": "Total Duty, Legal & Freight",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_before_markup",
+   "fieldtype": "Currency",
+   "label": "Total Before Mark-Up",
+   "read_only": 1
+  },
+  {
+   "fieldname": "selling_total",
+   "fieldtype": "Currency",
+   "label": "Total After Mark-Up",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "landed_factor",
+   "fieldtype": "Float",
+   "label": "Landed Cost Factor",
+   "precision": "9",
+   "read_only": 1
+  },
+  {
+   "fieldname": "selling_factor",
+   "fieldtype": "Float",
+   "label": "Selling Factor",
+   "precision": "9",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Costing",
+ "name": "Costing Sheet Vendor",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

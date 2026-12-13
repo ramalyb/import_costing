@@ -1,0 +1,128 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "charges_section",
+  "duty_percent",
+  "duty_incoterms",
+  "column_break_1",
+  "legalization_incoterms",
+  "slab_section",
+  "legalization_slabs",
+  "markup_section",
+  "default_markup_percent",
+  "column_break_2",
+  "default_markup_mode"
+ ],
+ "fields": [
+  {
+   "fieldname": "charges_section",
+   "fieldtype": "Section Break",
+   "label": "Duty & Legalization"
+  },
+  {
+   "fieldname": "duty_percent",
+   "fieldtype": "Percent",
+   "label": "Customs Duty %",
+   "default": "6"
+  },
+  {
+   "fieldname": "duty_incoterms",
+   "fieldtype": "Small Text",
+   "label": "Incoterms that attract Duty",
+   "default": "DDP",
+   "description": "Comma separated, e.g. DDP"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "legalization_incoterms",
+   "fieldtype": "Small Text",
+   "label": "Incoterms that attract Legalization",
+   "default": "DDP",
+   "description": "Comma separated, e.g. DDP"
+  },
+  {
+   "fieldname": "slab_section",
+   "fieldtype": "Section Break",
+   "label": "Legalization Slabs",
+   "description": "Charge = fixed + percent \u00d7 vendor offer in QAR, using the highest slab whose 'From' is \u2264 the offer value"
+  },
+  {
+   "fieldname": "legalization_slabs",
+   "fieldtype": "Table",
+   "label": "Legalization Slabs",
+   "options": "Legalization Slab"
+  },
+  {
+   "fieldname": "markup_section",
+   "fieldtype": "Section Break",
+   "label": "Mark-Up Defaults"
+  },
+  {
+   "fieldname": "default_markup_percent",
+   "fieldtype": "Percent",
+   "label": "Default Mark-Up %",
+   "default": "20"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_markup_mode",
+   "fieldtype": "Select",
+   "label": "Default Mark-Up Mode",
+   "options": "Multiply\nDivide",
+   "default": "Multiply",
+   "description": "Multiply = cost \u00d7 (1 + m) (mark-up on cost). Divide = cost \u00f7 (1 \u2212 m) (margin on selling price)."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Costing",
+ "name": "Costing Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1
+}
