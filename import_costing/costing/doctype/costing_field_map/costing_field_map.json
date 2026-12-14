@@ -1,0 +1,40 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 08:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": [
+  "opportunity_field",
+  "quotation_field"
+ ],
+ "fields": [
+  {
+   "fieldname": "opportunity_field",
+   "fieldtype": "Data",
+   "label": "Opportunity Field",
+   "in_list_view": 1,
+   "reqd": 1,
+   "description": "Fieldname on Opportunity, e.g. custom_customer_rfq_no"
+  },
+  {
+   "fieldname": "quotation_field",
+   "fieldtype": "Data",
+   "label": "Quotation Field",
+   "in_list_view": 1,
+   "reqd": 1,
+   "description": "Fieldname on Quotation, e.g. custom_rfq_reference"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 08:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Costing",
+ "name": "Costing Field Map",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

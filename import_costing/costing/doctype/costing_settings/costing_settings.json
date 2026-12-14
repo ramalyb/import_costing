@@ -14,7 +14,9 @@
   "markup_section",
   "default_markup_percent",
   "column_break_2",
-  "default_markup_mode"
+  "default_markup_mode",
+  "quotation_section",
+  "quotation_field_map"
  ],
  "fields": [
   {
@@ -80,10 +82,22 @@
    "options": "Multiply\nDivide",
    "default": "Multiply",
    "description": "Multiply = cost \u00d7 (1 + m) (mark-up on cost). Divide = cost \u00f7 (1 \u2212 m) (margin on selling price)."
+  },
+  {
+   "fieldname": "quotation_section",
+   "fieldtype": "Section Break",
+   "label": "Quotation",
+   "description": "Quotations are made through ERPNext's standard Opportunity \u2192 Quotation mapping, so customer, contact, address and any field with the same fieldname on both forms carry over. Map fields whose names differ here."
+  },
+  {
+   "fieldname": "quotation_field_map",
+   "fieldtype": "Table",
+   "label": "Extra Opportunity \u2192 Quotation Fields",
+   "options": "Costing Field Map"
   }
  ],
  "links": [],
- "modified": "2026-12-13 08:00:00.000000",
+ "modified": "2026-12-14 08:30:00.000000",
  "modified_by": "Administrator",
  "module": "Costing",
  "name": "Costing Settings",

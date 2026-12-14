@@ -8,6 +8,7 @@ from import_costing.costing.calc import CostingError, calculate
 
 class CostingSheet(Document):
 	def validate(self):
+		self.remove_blank_rows()
 		self.set_defaults()
 		self.fill_exchange_rates()
 		try:
@@ -16,6 +17,13 @@ class CostingSheet(Document):
 			frappe.throw(str(e))
 		self.validate_vendor_usage()
 		self.title = self.customer_name or self.customer or self.opportunity or _("Costing")
+
+	def remove_blank_rows(self):
+		self.vendors = [v for v in self.vendors if v.supplier]
+		self.items = [i for i in self.items if i.supplier or i.item_code or flt(i.vendor_rate)]
+		for t in (self.vendors, self.items):
+			for idx, row in enumerate(t, start=1):
+				row.idx = idx
 
 	def set_defaults(self):
 		if not self.currency and self.company:
@@ -50,8 +58,8 @@ class CostingSheet(Document):
 			)
 
 	def on_submit(self):
-		if not self.items:
-			frappe.throw(_("Add at least one item."))
+		if not self.vendors or not self.items:
+			frappe.throw(_("Add at least one vendor offer and one item."))
 		# Keep the link to a draft Quotation when this is an amendment
 		if self.amended_from and not self.quotation:
 			q = frappe.db.get_value("Costing Sheet", self.amended_from, "quotation")

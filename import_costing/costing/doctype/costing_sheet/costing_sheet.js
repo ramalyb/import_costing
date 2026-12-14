@@ -184,6 +184,9 @@ function get_supplier_quotations(frm) {
 					freeze: true,
 				})
 				.then((r) => {
+					// drop the empty rows a new form starts with
+					frm.doc.vendors = (frm.doc.vendors || []).filter((v) => v.supplier);
+					frm.doc.items = (frm.doc.items || []).filter((i) => i.supplier || i.item_code || i.vendor_rate);
 					const company_currency = frappe.get_doc(":Company", frm.doc.company)?.default_currency;
 					(r.message || []).forEach((sq) => {
 						let v = (frm.doc.vendors || []).find((x) => x.supplier === sq.supplier);
@@ -208,6 +211,7 @@ function get_supplier_quotations(frm) {
 						sq.items.forEach((d) => frm.add_child("items", d));
 					});
 					(frm.doc.items || []).forEach((d, i) => (d.idx = i + 1));
+					(frm.doc.vendors || []).forEach((d, i) => (d.idx = i + 1));
 					recalc(frm);
 					frm.dirty();
 				});

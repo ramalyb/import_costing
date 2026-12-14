@@ -15,7 +15,7 @@ doctype_js = {
 
 doc_events = {
 	"Quotation": {
-		"after_insert": "import_costing.api.quotation_after_insert",
+		"on_update": "import_costing.api.quotation_on_update",
 		"validate": "import_costing.api.quotation_validate",
 		"on_trash": "import_costing.api.quotation_on_trash",
 	}

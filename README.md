@@ -49,7 +49,9 @@ factor 7.123778.
   Costing Sheet Item, **Costing Settings** (single), Legalization Slab.
 * Custom fields: `Quotation.costing_sheet`, `Quotation Item.costing_sheet_item` (hidden).
 * Opportunity: **Create ▸ Costing Sheet** button, and Costing Sheets under Connections.
-* Quotation: **View ▸ Costing Sheet** button; orange warning if any rate is below landed cost.
+* Quotation: **Get Items From ▸ Costing Sheet** and **View ▸ Costing Sheet** buttons; orange warning if any rate is below landed cost.
+* Costing Sheet **Quotation** field: the Quotation that uses this costing, filled in automatically.
+  It drives **Update Quotation** and shows which sheets have been quoted (list view / filters).
 * Live calculation in the form as you type; the server recalculates on save.
 
 ## Install
@@ -76,7 +78,12 @@ default mark-up.
 2. Opportunity ▸ **Create ▸ Costing Sheet**.
 3. **Get Items From ▸ Supplier Quotation** and tick all vendor offers. Each supplier becomes a vendor row.
 4. Per vendor, check exchange rate, incoterm, freight, other charges, mark-up.
-5. Save → Submit → **Create ▸ Quotation**.
+5. Save → Submit → **Create ▸ Quotation**. The Quotation is made through ERPNext's standard
+   Opportunity → Quotation mapping, so customer, contact, address, the Opportunity (CRM) link and
+   any custom field with the same fieldname on both forms carry over. Fields whose names differ
+   (e.g. a customer RFQ reference) can be mapped in **Costing Settings ▸ Extra Opportunity → Quotation Fields**.
+   *Or* make the Quotation the usual way and use **Get Items From ▸ Costing Sheet** on it
+   (replace all items, or update prices of matching items only).
 6. Vendor re-quotes? Cancel ▸ Amend the Costing Sheet, adjust, Submit, then **Update Quotation**
    (only while the Quotation is still a draft).
 
